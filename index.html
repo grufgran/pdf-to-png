@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Convert PDF documents to PNG images locally in your browser.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./lib/jszip/dist/jszip.min.js"></script>
+  <script type="module" src="./app.js"></script>
+  <title>PDF to PNG Converter</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <h1>PDF to PNG Converter</h1>
+      <p>Convert PDF documents to PNG images locally in your browser.</p>
+    </header>
+
+    <section class="converter" aria-label="Conversion settings">
+      <button type="button" class="drop-zone" id="drop-zone">
+        <span class="upload-mark" aria-hidden="true"><span></span></span>
+        <strong>Drag &amp; drop PDF files here</strong>
+        <span>or click to select files</span>
+      </button>
+      <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
+
+      <div class="settings">
+        <div>
+          <label for="dpi">Image resolution</label>
+          <p id="dpi-hint">Applies to newly added PDFs.</p>
+        </div>
+        <select id="dpi" aria-describedby="dpi-hint">
+          <option value="100">100 DPI</option>
+          <option value="150">150 DPI</option>
+          <option value="200" selected>200 DPI</option>
+          <option value="300">300 DPI</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="privacy"><span class="lock" aria-hidden="true"></span>Your files never leave your computer. All processing is done locally in your browser.</p>
+
+    <section class="results" aria-labelledby="results-title">
+      <header class="results-header">
+        <h2 id="results-title">Results</h2>
+        <div class="toolbar">
+          <button type="button" id="add-files">Add PDF files</button>
+          <button type="button" id="clear-all" disabled>Clear all</button>
+          <button type="button" class="primary" id="download-zip" disabled>Download all as ZIP</button>
+        </div>
+      </header>
+      <p id="empty">PNG images appear here as pages are converted.</p>
+      <div id="documents"></div>
+    </section>
+
+    <p id="feedback" class="feedback" role="status"></p>
+    <noscript><p>Enable JavaScript to convert PDFs in your browser.</p></noscript>
+  </main>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="preview-header">
+      <h2 id="preview-title"></h2>
+      <button type="button" id="close-preview" autofocus>Close</button>
+    </div>
+    <div class="preview-body"><img id="preview-image" alt=""></div>
+  </dialog>
+</body>
+</html>
